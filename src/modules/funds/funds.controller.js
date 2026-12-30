@@ -20,6 +20,10 @@ export const sandboxConfirm = asyncHandler(async (req, res) => {
   res.json(result);
 });
 
+export const getOne = asyncHandler(async (req, res) => {
+  res.json(await fundsService.getFundById(req.user, req.params.id));
+});
+
 export const webhook = asyncHandler(async (req, res) => {
   const signature = req.headers['stripe-signature'];
   const result = await fundsService.handleStripeWebhook(req.body, signature);

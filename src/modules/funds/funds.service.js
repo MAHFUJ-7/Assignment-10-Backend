@@ -199,6 +199,26 @@ export async function confirmStripeCheckout(user, sessionIdRaw) {
   };
 }
 
+export async function getFundById(user, idRaw) {
+  const _id = toObjectId(idRaw);
+  const funds = col('funds');
+  const fund = await funds.findOne({ _id });
+  if (!fund) throw new ApiError(404, 'Funding record not found');
+
+  const isOwner = String(fund.userEmail).toLowerCase() === String(user.email).toLowerCase();
+  if (!isOwner && user.role !== 'admin') {
+    throw new ApiError(403, 'Forbidden: you can only view your own funding records');
+  }
+
+  return {
+    fund: {
+      ...serializeFund(fund),
+      userEmail: fund.userEmail || '',
+      updatedAt: fund.updatedAt || null,
+    },
+  };
+}
+
 export async function confirmSandboxPayment(user, fundIdRaw) {
   const _id = toObjectId(fundIdRaw);
   const funds = col('funds');

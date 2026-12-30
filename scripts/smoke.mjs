@@ -287,6 +287,11 @@ async function main() {
     });
     check('Owner can confirm sandbox payment', confirm.status === 200 && confirm.data.fund.paymentStatus === 'paid');
 
+    const fundDetail = await api('GET', `/api/funds/${checkout.data.fundId}`, { token: tokens.donor1 });
+    check('Owner can read own funding record', fundDetail.status === 200 && fundDetail.data.fund.id === checkout.data.fundId);
+    const fundDetailOther = await api('GET', `/api/funds/${checkout.data.fundId}`, { token: tokens.donor2 });
+    check('Another user cannot read funding record', fundDetailOther.status === 403);
+
     const fundsAfter = await api('GET', '/api/funds?limit=5', { token: tokens.donor1 });
     check('Funding total increases after payment', fundsAfter.status === 200 && fundsAfter.data.totalAmount === beforeTotal + 250);
 

@@ -127,6 +127,7 @@ Reopening a request to `pending` clears `donorName` / `donorEmail`.
 | POST | `/checkout` | Private | Body `{ amount }` (10–100000). Stripe Checkout if configured, else sandbox |
 | POST | `/confirm` | Private | Verify Stripe session (`sessionId`) and settle the funding record |
 | POST | `/sandbox-confirm` | Private | Confirm own sandbox payment (`fundId`) |
+| GET | `/:id` | Owner, Admin | Look up a single funding record (used by the sandbox checkout page) |
 | POST | `/webhook` | Stripe | Raw-body webhook for `checkout.session.completed` / `async_payment_succeeded` |
 
 Settlement is idempotent (`paymentStatus: paid` is sticky).
