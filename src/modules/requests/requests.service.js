@@ -144,6 +144,23 @@ export async function listMyRequests(email, query = {}) {
   };
 }
 
+export async function getMyRequestSummary(email) {
+  const rows = await col('donation_requests')
+    .aggregate([
+      { $match: { requesterEmail: String(email).toLowerCase() } },
+      { $group: { _id: '$status', count: { $sum: 1 } } },
+    ])
+    .toArray();
+
+  const counts = Object.fromEntries(REQUEST_STATUSES.map((status) => [status, 0]));
+  let total = 0;
+  for (const row of rows) {
+    if (Object.prototype.hasOwnProperty.call(counts, row._id)) counts[row._id] = row.count;
+    total += row.count;
+  }
+  return { total, counts };
+}
+
 export async function listRecentRequests(email, query = {}) {
   const requested = Number.parseInt(query.limit, 10);
   const limit = Math.min(10, Math.max(1, Number.isFinite(requested) ? requested : 3));

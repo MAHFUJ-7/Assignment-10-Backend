@@ -7,6 +7,7 @@ const router = Router();
 router.get('/public', requestsController.listPublic);
 router.get('/my', verifyJWT, requestsController.listMine);
 router.get('/recent', verifyJWT, requestsController.listRecent);
+router.get('/my-summary', verifyJWT, requestsController.summary);
 router.get('/', verifyJWT, allowRoles('admin', 'volunteer'), requestsController.listAll);
 router.post('/', verifyJWT, requestsController.create);
 

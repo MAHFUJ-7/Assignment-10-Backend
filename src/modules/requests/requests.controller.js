@@ -9,6 +9,10 @@ export const listMine = asyncHandler(async (req, res) => {
   res.json(await requestsService.listMyRequests(req.user.email, req.query));
 });
 
+export const summary = asyncHandler(async (req, res) => {
+  res.json(await requestsService.getMyRequestSummary(req.user.email));
+});
+
 export const listRecent = asyncHandler(async (req, res) => {
   res.json(await requestsService.listRecentRequests(req.user.email, req.query));
 });
