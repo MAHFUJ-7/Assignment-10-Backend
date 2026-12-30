@@ -1,0 +1,33 @@
+services:
+  - type: web
+    name: hemora-api
+    runtime: node
+    plan: free
+    rootDir: server
+    buildCommand: npm install
+    startCommand: npm start
+    healthCheckPath: /health
+    autoDeploy: true
+    envVars:
+      - key: NODE_VERSION
+        value: 22.16.0
+      - key: NODE_ENV
+        value: production
+      - key: MONGODB_URI
+        sync: false
+      - key: DB_NAME
+        value: hemora
+      - key: JWT_SECRET
+        sync: false
+      - key: JWT_ISSUER
+        value: hemora:auth
+      - key: JWT_AUDIENCE
+        value: hemora:api
+      - key: CLIENT_URL
+        sync: false
+      - key: STRIPE_SECRET_KEY
+        sync: false
+      - key: STRIPE_WEBHOOK_SECRET
+        sync: false
+      - key: STRIPE_CURRENCY
+        value: bdt
