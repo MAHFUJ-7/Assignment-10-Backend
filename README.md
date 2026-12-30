@@ -20,7 +20,7 @@ Modular **Express 5 + MongoDB** REST API for **Hemora**, a community-powered blo
 ```
 server/
 ├── scripts/
-│   └── smoke.mjs                  # End-to-end API smoke test (47 checks)
+│   └── smoke.mjs                  # End-to-end API smoke test (49 checks)
 ├── src/
 │   ├── app.js                     # Express app wiring (CORS, JSON, webhook raw route, modules)
 │   ├── server.js                  # Bootstrap, graceful shutdown
