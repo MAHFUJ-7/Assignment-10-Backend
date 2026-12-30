@@ -86,6 +86,26 @@ export function serializeRequest(doc) {
   };
 }
 
+/**
+ * Public projection for `GET /api/donation-requests/public`.
+ * Deliberately omits fullAddress, requestMessage, requester and donor details
+ * so private data never leaves the server on the unauthenticated endpoint.
+ */
+export function serializePublicRequest(doc) {
+  return {
+    id: String(doc._id),
+    recipientName: doc.recipientName || '',
+    recipientDistrict: doc.recipientDistrict || '',
+    recipientUpazila: doc.recipientUpazila || '',
+    hospitalName: doc.hospitalName || '',
+    bloodGroup: doc.bloodGroup || '',
+    donationDate: doc.donationDate || '',
+    donationTime: doc.donationTime || '',
+    status: doc.status || 'pending',
+    createdAt: doc.createdAt || null,
+  };
+}
+
 function statusFilter(value) {
   const status = String(value || '').trim().toLowerCase();
   if (!status || status === 'all') return null;
@@ -121,7 +141,7 @@ export async function listPublicRequests(query = {}) {
   ]);
 
   return {
-    items: docs.map(serializeRequest),
+    items: docs.map(serializePublicRequest),
     ...paginationMeta(total, page, limit),
   };
 }
