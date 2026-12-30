@@ -154,8 +154,8 @@ Settlement is idempotent (`paymentStatus: paid` is sticky).
 
 ### Render (`render.yaml`)
 
-1. Push the repository to GitHub.
-2. In Render: **New → Blueprint**, select the repo (root directory `server`), and apply `render.yaml`.
+1. Push this server repository to GitHub (the repo root contains `package.json`, `src/` and `render.yaml`).
+2. In Render: **New → Blueprint**, select the repository and apply `render.yaml` (`rootDir: .`). If you keep `client/` and `server/` in a single monorepo instead, set `rootDir: server`.
 3. Fill in the secret env vars (`MONGODB_URI`, `DB_NAME`, `JWT_SECRET`, `CLIENT_URL`, Stripe vars if used).
 4. After the client is deployed, set `CLIENT_URL` to the client origin (comma-separated if you use multiple).
 5. Stripe webhook (optional): point `https://<api-host>/api/funds/webhook` to `checkout.session.completed` and set `STRIPE_WEBHOOK_SECRET`.

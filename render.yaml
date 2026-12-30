@@ -3,7 +3,8 @@ services:
     name: hemora-api
     runtime: node
     plan: free
-    rootDir: server
+    # This repository is the server root. In a combined monorepo, set rootDir: server.
+    rootDir: .
     buildCommand: npm install
     startCommand: npm start
     healthCheckPath: /health
