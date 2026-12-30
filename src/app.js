@@ -8,6 +8,7 @@ import fundsRoutes from './modules/funds/funds.routes.js';
 import statsRoutes from './modules/stats/stats.routes.js';
 import contactRoutes from './modules/contact/contact.routes.js';
 import * as fundsController from './modules/funds/funds.controller.js';
+import { rateLimit } from './middleware/rateLimit.js';
 import { errorHandler, notFound } from './middleware/error.js';
 
 const app = express();
@@ -66,6 +67,8 @@ app.get('/', (_req, res) => {
 app.get('/health', (_req, res) => {
   res.json({ ok: true, service: 'hemora-api', time: new Date().toISOString() });
 });
+
+app.use('/api', rateLimit({ windowMs: 60_000, max: 180 }));
 
 app.use('/api/users', usersRoutes);
 app.use('/api/donors', donorsRoutes);
