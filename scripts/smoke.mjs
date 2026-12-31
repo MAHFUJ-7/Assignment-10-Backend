@@ -121,6 +121,16 @@ async function main() {
     check('GET /health returns ok', health.data?.ok === true);
     const publicBefore = await api('GET', '/api/donation-requests/public?limit=5');
     check('GET /api/donation-requests/public is public', publicBefore.status === 200 && Array.isArray(publicBefore.data?.items));
+    const summaryBefore = await api('GET', '/api/donation-requests/public/summary');
+    check(
+      'GET /api/donation-requests/public/summary returns aggregate-only counts',
+      summaryBefore.status === 200 &&
+        Number.isInteger(summaryBefore.data?.total) &&
+        Number.isInteger(summaryBefore.data?.byBloodGroup?.['O+']) &&
+        Object.keys(summaryBefore.data || {}).sort().join(',') === 'byBloodGroup,total' &&
+        Object.keys(summaryBefore.data.byBloodGroup).sort().join(',') ===
+          'A+,A-,AB+,AB-,B+,B-,O+,O-',
+    );
 
     const badSearch = await api('GET', '/api/donors/search?district=Bagerhat');
     check('GET /api/donors/search validates blood group', badSearch.status === 400);
@@ -139,6 +149,17 @@ async function main() {
       body: { ...sampleRequest, status: 'done', requesterEmail: 'spoof@evil.test' },
     });
     requestId = create.data?.request?.id;
+    const summaryAfterCreate = await api('GET', '/api/donation-requests/public/summary');
+    check(
+      'Public request summary includes newly created pending request without identity fields',
+      summaryAfterCreate.status === 200 &&
+        summaryAfterCreate.data.total === summaryBefore.data.total + 1 &&
+        summaryAfterCreate.data.byBloodGroup['O+'] ===
+          summaryBefore.data.byBloodGroup['O+'] + 1 &&
+        Object.keys(summaryAfterCreate.data).sort().join(',') === 'byBloodGroup,total' &&
+        Object.keys(summaryAfterCreate.data.byBloodGroup).sort().join(',') ===
+          'A+,A-,AB+,AB-,B+,B-,O+,O-',
+    );
     check(
       'Donor can create a pending request with server-owned identity',
       create.status === 201 &&

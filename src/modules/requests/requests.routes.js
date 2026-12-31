@@ -4,6 +4,7 @@ import * as requestsController from './requests.controller.js';
 
 const router = Router();
 
+router.get('/public/summary', requestsController.publicSummary);
 router.get('/public', requestsController.listPublic);
 router.get('/my', verifyJWT, requestsController.listMine);
 router.get('/recent', verifyJWT, requestsController.listRecent);

@@ -5,6 +5,10 @@ export const listPublic = asyncHandler(async (req, res) => {
   res.json(await requestsService.listPublicRequests(req.query));
 });
 
+export const publicSummary = asyncHandler(async (_req, res) => {
+  res.json(await requestsService.getPublicRequestSummary());
+});
+
 export const listMine = asyncHandler(async (req, res) => {
   res.json(await requestsService.listMyRequests(req.user.email, req.query));
 });

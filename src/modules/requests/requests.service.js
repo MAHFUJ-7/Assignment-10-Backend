@@ -146,6 +146,25 @@ export async function listPublicRequests(query = {}) {
   };
 }
 
+export async function getPublicRequestSummary() {
+  const filter = { status: 'pending' };
+  const rows = await col('donation_requests')
+    .aggregate([
+      { $match: filter },
+      { $group: { _id: '$bloodGroup', count: { $sum: 1 } } },
+    ])
+    .toArray();
+  const byBloodGroup = Object.fromEntries(BLOOD_GROUPS.map((group) => [group, 0]));
+  let total = 0;
+  for (const row of rows) {
+    total += row.count;
+    if (Object.prototype.hasOwnProperty.call(byBloodGroup, row._id)) {
+      byBloodGroup[row._id] = row.count;
+    }
+  }
+  return { total, byBloodGroup };
+}
+
 export async function listMyRequests(email, query = {}) {
   const { page, limit, skip } = parsePagination(query, { defaultLimit: 10, maxLimit: 50 });
   const filter = { requesterEmail: String(email).toLowerCase() };
