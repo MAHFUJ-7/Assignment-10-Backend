@@ -10,10 +10,21 @@ function parseOrigins(value, fallback = []) {
   return list.length ? list : fallback;
 }
 
+const isProduction = process.env.NODE_ENV === 'production';
+
+if (isProduction) {
+  const missing = ['MONGODB_URI', 'JWT_SECRET'].filter(
+    (key) => !String(process.env[key] || '').trim(),
+  );
+  if (missing.length) {
+    throw new Error(`Missing required production environment variables: ${missing.join(', ')}`);
+  }
+}
+
 export const env = {
   port: Number(process.env.PORT) || 5000,
   nodeEnv: process.env.NODE_ENV || 'development',
-  isProduction: process.env.NODE_ENV === 'production',
+  isProduction,
   mongoUri: process.env.MONGODB_URI || 'mongodb://127.0.0.1:27017',
   dbName: process.env.DB_NAME || 'hemora',
   clientUrls: parseOrigins(process.env.CLIENT_URL, [

@@ -143,7 +143,9 @@ export async function setUserStatus(adminEmail, userId, nextStatus) {
 
   if (nextStatus === 'blocked') {
     try {
-      await col('sessions').deleteMany({ userId: target._id });
+      await col('sessions').deleteMany({
+        userId: { $in: [target._id, String(target._id)] },
+      });
     } catch {
       // Sessions are optional during local setups; middleware still blocks API access.
     }

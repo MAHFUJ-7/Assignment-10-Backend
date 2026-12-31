@@ -292,7 +292,7 @@ export async function donateToRequest(id, user) {
   }
 
   const now = new Date();
-  await requests.updateOne(
+  const result = await requests.updateOne(
     { _id, status: 'pending' },
     {
       $set: {
@@ -303,6 +303,10 @@ export async function donateToRequest(id, user) {
       },
     },
   );
+
+  if (!result.matchedCount) {
+    throw new ApiError(409, 'This request is no longer open for donation');
+  }
 
   const updated = await requests.findOne({ _id });
   return serializeRequest(updated);
