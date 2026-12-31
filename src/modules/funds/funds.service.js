@@ -144,12 +144,12 @@ export async function createCheckout(user, amountRaw) {
 
     return { provider: 'stripe', url: session.url, sessionId: session.id, fundId };
   } catch (error) {
-    console.error('Stripe checkout creation failed, falling back to sandbox:', error.message);
+    console.error('Stripe checkout creation failed:', error.message);
     await funds.updateOne(
       { _id: insert.insertedId },
       { $set: { paymentStatus: 'failed', updatedAt: new Date() } },
     );
-    return createSandboxCheckout(user, amount);
+    throw new ApiError(502, 'Could not create a secure checkout session. Please try again.');
   }
 }
 

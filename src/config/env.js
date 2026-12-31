@@ -13,7 +13,7 @@ function parseOrigins(value, fallback = []) {
 const isProduction = process.env.NODE_ENV === 'production';
 
 if (isProduction) {
-  const missing = ['MONGODB_URI', 'JWT_SECRET'].filter(
+  const missing = ['MONGODB_URI', 'JWT_SECRET', 'CLIENT_URL'].filter(
     (key) => !String(process.env[key] || '').trim(),
   );
   if (missing.length) {
